@@ -2,6 +2,8 @@
 
 > HTTP over TLS：用 TLS 加密的 HTTP，預設 port 443。
 
+**分層**：[L7 應用層](./network-layers.md)：HTTP 跑在 TLS 之上，TLS 再跑在 TCP 之上
+
 ## 解決什麼問題
 
 HTTP 是明文，同一個 Wi-Fi 上的人、經過的路由器都能看到內容，甚至插入廣告或惡意程式。HTTPS 把整個 HTTP 請求和回應包在 [TLS](./tls.md) 裡。

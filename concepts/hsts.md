@@ -2,6 +2,8 @@
 
 > 伺服器告訴瀏覽器：「以後連我，一律用 HTTPS」。
 
+**分層**：[L7 應用層](./network-layers.md)：HTTP 回應 header
+
 ## 解決什麼問題
 
 使用者輸入 `example.com` 時，瀏覽器可能先用 HTTP 連線，再被轉到 HTTPS。第一個 HTTP 請求是明文，攻擊者可以攔下來，讓使用者一直停在 HTTP（SSL stripping 攻擊）。HSTS 讓瀏覽器根本不送出 HTTP 請求。

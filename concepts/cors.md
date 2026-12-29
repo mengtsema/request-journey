@@ -2,6 +2,8 @@
 
 > 瀏覽器的安全機制：網頁的 JavaScript 要讀取**別的來源**的資料時，必須經過對方伺服器同意。
 
+**分層**：[L7 應用層](./network-layers.md)：HTTP header，由瀏覽器執行
+
 ## 解決什麼問題
 
 瀏覽器有**同源政策**：`https://a.com` 的 JavaScript 不能讀 `https://b.com` 的回應，否則惡意網站可以帶著你的 cookie 讀你的銀行資料。但前後端分開部署很常見（`app.example.com` 呼叫 `api.example.com`），CORS 讓伺服器明確宣告「哪些來源可以讀我」。

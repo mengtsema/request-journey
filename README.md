@@ -91,7 +91,7 @@ DNS 查到的 IP 常常是 [CDN](./concepts/cdn.md) 離你最近的節點，不�
 
 ## 7. 進入伺服器
 
-1. [負載平衡器](./concepts/load-balancer.md) 從多台機器中挑一台健康的轉過去，避免單點故障。
+1. [負載平衡器](./concepts/load-balancer.md) 從多台機器中挑一台健康的轉過去，避免單點故障。依它看得懂哪一層，分成 [L4 和 L7](./concepts/network-layers.md) 兩種。
 2. [反向代理](./concepts/reverse-proxy.md)（例如 nginx）負責解密 TLS、依網域與路徑分流、壓縮，再轉給後面的應用程式。它會加上 `X-Forwarded-For`，讓應用程式知道使用者的真實 IP。
 
 ## 8. 應用程式處理
@@ -130,10 +130,28 @@ DNS 查到的 IP 常常是 [CDN](./concepts/cdn.md) 離你最近的節點，不�
 | TTFB（等伺服器） | 應用程式慢、資料庫查詢慢、快取沒命中 |
 | 下載 | 檔案太大、沒有壓縮、頻寬不足 |
 
+## 分層對照
+
+用[網路分層](./concepts/network-layers.md)的角度看整條路徑。本 repo 採用 TCP/IP 五層模型，並標上業界習慣的 OSI 編號（L2、L4、L7）。
+
+| 層 | 概念 | 出現在第幾站 |
+|---|---|---|
+| L2 資料鏈結層 | [ARP](./concepts/arp.md)（⚠️ 常被稱為 L2.5） | 0 |
+| L3 網路層 | [IP](./concepts/ip.md)、[路由](./concepts/routing.md) | 0、3 |
+| L3／L4 | [NAT](./concepts/nat.md) | 3、9 |
+| L4 傳輸層 | [TCP](./concepts/tcp.md)、[UDP](./concepts/udp.md)、[QUIC](./concepts/quic.md)（⚠️ 實作在 UDP 之上） | 2、4 |
+| L4 和 L7 之間 | [TLS](./concepts/tls.md)（⚠️ 分層有爭議） | 4 |
+| L7 應用層 | [DHCP](./concepts/dhcp.md)、[DNS](./concepts/dns.md)、[HTTP](./concepts/http.md)、[HTTPS](./concepts/https.md)、[HSTS](./concepts/hsts.md)、[方法](./concepts/http-methods.md)、[狀態碼](./concepts/http-status-codes.md)、[HTTP 快取](./concepts/http-cache.md)、[Cookie 與 Session](./concepts/cookie-session.md)、[JWT](./concepts/jwt.md)、[CORS](./concepts/cors.md) | 0、1、2、4、5、9 |
+| L4 或 L7（依類型） | [負載平衡器](./concepts/load-balancer.md)、[CDN](./concepts/cdn.md)、[反向代理](./concepts/reverse-proxy.md)（L7） | 6、7 |
+| 系統架構（不屬於網路分層） | [應用程式伺服器](./concepts/application-server.md)、[快取](./concepts/cache.md)、[資料庫](./concepts/database.md)、[訊息佇列](./concepts/message-queue.md)、[瀏覽器呈現](./concepts/browser-rendering.md) | 8、10 |
+
+標 ⚠️ 的分層本身有爭議，面試時把原因講出來更加分，見[網路分層](./concepts/network-layers.md#分層有爭議的概念)。
+
 ## 概念索引
 
 | 分類 | 概念 |
 |---|---|
+| 基礎 | [網路分層（OSI 與 TCP/IP）](./concepts/network-layers.md) |
 | 連上網路 | [DHCP](./concepts/dhcp.md)、[ARP](./concepts/arp.md)、[IP](./concepts/ip.md)、[NAT](./concepts/nat.md) |
 | 名稱解析與路由 | [DNS](./concepts/dns.md)、[路由](./concepts/routing.md) |
 | 傳輸 | [TCP](./concepts/tcp.md)、[UDP](./concepts/udp.md)、[QUIC](./concepts/quic.md) |
